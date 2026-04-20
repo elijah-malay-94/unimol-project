@@ -1,0 +1,1531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mycology Lab — University of Molise</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* ── Unimol brand palette ── */
+  /* Primary: deep navy */
+  --navy:#1c3567;--navy-light:#e8edf7;--navy-mid:#2a4d96;--navy-dark:#0f2247;
+  --navy-pale:#f0f3fb;
+  /* Accent: golden amber */
+  --gold:#c8940e;--gold-light:#fdf3d6;--gold-mid:#e0a91a;--gold-dark:#8f6508;
+  --gold-pale:#fef8e6;
+  /* Neutrals */
+  --ink:#16181f;--ink-mid:#3a3d4a;--ink-muted:#666b7a;
+  --surface:#f8f9fc;--surface-2:#f0f2f8;--border:#dde0ec;--white:#ffffff;
+  /* Legacy aliases so existing rules keep working */
+  --green:var(--navy);--green-light:var(--navy-light);--green-mid:var(--navy-mid);
+  --green-dark:var(--navy-dark);--green-pale:var(--navy-pale);
+  --amber:var(--gold);--amber-light:var(--gold-light);
+  --blue:var(--navy-mid);--blue-light:var(--navy-light);
+  --radius:10px;--radius-lg:16px;
+  --serif:'DM Serif Display',serif;--sans:'DM Sans',sans-serif;--mono:'DM Mono',monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--surface);color:var(--ink);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.page{display:none;animation:fi .35s ease}
+.page.active{display:block}
+@keyframes fi{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:200;background:var(--white);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 2.5rem;height:70px}
+.nav-brand{display:flex;align-items:center;gap:12px;cursor:pointer}
+.nav-crest{width:42px;height:42px;flex-shrink:0;object-fit:contain;display:block}
+.nav-wordmark{line-height:1.2;color:var(--ink)}
+.nav-wordmark strong{display:block;font-size:13px;font-weight:600;color:var(--ink)}
+.nav-wordmark span{display:block;font-family:var(--sans);font-size:11px;font-weight:400;color:var(--ink-muted)}
+.nav-links{display:flex;align-items:center;gap:.2rem}
+.nav-links a{font-size:13px;font-weight:500;color:var(--ink-mid);padding:6px 12px;border-radius:6px;cursor:pointer;transition:background .15s,color .15s;text-decoration:none;border:none;background:none}
+.nav-links a:hover,.nav-links a.active{background:var(--navy-light);color:var(--navy)}
+.nav-cta{font-size:13px;font-weight:500;background:var(--green);color:white;padding:8px 18px;border-radius:7px;border:none;cursor:pointer;transition:background .15s}
+.nav-cta:hover{background:var(--green-dark)}
+
+/* LAYOUT */
+.container{max-width:1020px;margin:0 auto;padding:0 2rem}
+.section{padding:4.5rem 0}
+.section-alt{background:var(--surface-2)}
+.section-label{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:.6rem}
+h2.section-title{font-family:var(--serif);font-size:34px;font-weight:400;line-height:1.15;color:var(--ink);margin-bottom:.75rem}
+.section-body{font-size:15px;color:var(--ink-muted);max-width:560px;line-height:1.7}
+.divider{border:none;border-top:1px solid var(--border)}
+.tag{display:inline-block;font-size:11px;font-weight:500;padding:3px 10px;border-radius:20px;background:var(--green-light);color:var(--green-dark);font-family:var(--mono);letter-spacing:.03em}
+.tag.amber{background:var(--amber-light);color:var(--amber)}
+.tag.blue{background:var(--blue-light);color:var(--blue)}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:500;padding:10px 20px;border-radius:8px;border:none;cursor:pointer;transition:all .15s;text-decoration:none;font-family:var(--sans)}
+.btn-green{background:var(--green);color:white}
+.btn-green:hover{background:var(--green-dark)}
+.btn-outline{background:transparent;color:var(--ink);border:1px solid var(--border)}
+.btn-outline:hover{border-color:var(--green);color:var(--green);background:var(--green-light)}
+.btn-white{background:white;color:var(--green-dark)}
+.btn-white:hover{background:var(--green-light)}
+.btn-ghost-white{background:rgba(255,255,255,.1);color:white;border:1px solid rgba(255,255,255,.3)}
+.btn-ghost-white:hover{background:rgba(255,255,255,.2)}
+
+/* UNIMOL LOGO STRIP */
+.logo-strip{background:var(--white);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:center;padding:1rem 2rem;gap:1.5rem}
+.logo-strip img{height:56px;object-fit:contain;display:block}
+.logo-strip-text{font-size:13px;color:var(--ink-muted);line-height:1.4;max-width:300px}
+.logo-strip-text strong{display:block;font-weight:600;color:var(--ink);font-size:14px}
+
+/* HERO */
+.hero{
+  position:relative;overflow:hidden;
+  border-bottom:1px solid var(--border);
+  padding:0;
+  min-height:580px;
+  display:flex;align-items:center;
+}
+.hero-bg{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;object-position:center 40%;
+  display:block;
+  filter:brightness(0.45) saturate(1.1);
+  z-index:0;
+}
+.hero-overlay{
+  position:absolute;inset:0;z-index:1;
+  background:linear-gradient(
+    105deg,
+    rgba(12,28,64,0.88) 0%,
+    rgba(12,28,64,0.72) 45%,
+    rgba(12,28,64,0.35) 70%,
+    transparent 100%
+  );
+}
+.hero-inner{
+  position:relative;z-index:2;
+  max-width:1020px;margin:0 auto;
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:3rem;align-items:center;
+  padding:5rem 2rem;
+  width:100%;
+}
+.hero-badge{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:rgba(255,255,255,.9);font-size:12px;font-weight:500;padding:5px 13px;border-radius:20px;margin-bottom:1.75rem}
+.hero-badge-dot{width:6px;height:6px;background:#f0c040;border-radius:50%}
+.hero h1{font-family:var(--serif);font-size:48px;font-weight:400;line-height:1.1;margin-bottom:1.25rem;color:white}
+.hero h1 em{font-style:italic;color:#f0c040}
+.hero-sub{font-size:15px;color:rgba(255,255,255,.75);line-height:1.75;margin-bottom:2rem;max-width:420px}
+.hero-btns{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:0}
+.hero-visual{
+  align-self:flex-end;
+  border-radius:20px 20px 0 0;
+  overflow:hidden;
+  border:1px solid rgba(0,0,0,0.08);
+  border-bottom:none;
+  background:#c8d5ef;
+  min-height:420px;
+  display:flex;align-items:flex-end;justify-content:center;
+  position:relative;
+}
+.hero-visual::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to bottom, rgba(0,0,0,0) 35%, rgba(0,0,0,0.25) 100%);
+  pointer-events:none;z-index:1;
+}
+.hero-visual img{
+  width:100%;display:block;
+  object-fit:cover;
+  object-position:center 20%;
+  min-height:420px;
+  filter:contrast(1.1) brightness(1.04) saturate(1.15);
+}
+
+/* STAT BAR */
+.stat-bar{background:var(--green-dark);color:white;padding:1.5rem 2rem}
+.stat-bar-inner{max-width:1020px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;text-align:center}
+.stat-num{font-family:var(--serif);font-size:36px;color:#f0c040}
+.stat-lbl{font-size:12px;color:rgba(255,255,255,.6);margin-top:2px}
+
+/* RESEARCH CARDS */
+.research-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin-top:2.5rem}
+.research-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.5rem;transition:border-color .2s,box-shadow .2s;position:relative;overflow:hidden}
+.research-card::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:var(--green);opacity:0;transition:opacity .2s}
+.research-card:hover{border-color:#8aaad6;box-shadow:0 4px 20px rgba(28,53,103,.08)}
+.research-card:hover::before{opacity:1}
+.research-card-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:1rem}
+.ic-teal{background:#dce5f5} .ic-blue{background:#e8edf7} .ic-amber{background:#fdf3d6} .ic-purple{background:#f0f2fb}
+.research-card h3{font-family:var(--serif);font-size:18px;font-weight:400;margin-bottom:.5rem}
+.research-card p{font-size:13px;color:var(--ink-muted);line-height:1.6;margin-bottom:.75rem}
+.research-card .tags{display:flex;flex-wrap:wrap;gap:6px}
+
+/* PUBLICATIONS */
+.pub-item{background:var(--white);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.25rem 1.5rem;display:flex;align-items:flex-start;gap:1.25rem;transition:border-color .2s}
+.pub-item:hover{border-color:#8aaad6}
+.pub-year{flex-shrink:0;font-family:var(--mono);font-size:12px;color:var(--navy-dark);background:var(--gold-light);padding:4px 10px;border-radius:6px;margin-top:2px;border:1px solid #f0d88a}
+.pub-item h4{font-size:14px;font-weight:500;line-height:1.45;margin-bottom:5px;color:var(--ink)}
+.pub-item .pub-meta{font-size:12px;color:var(--ink-muted)}
+.pub-item .pub-link{font-size:12px;color:var(--gold-dark);font-weight:500;text-decoration:none;display:inline-flex;align-items:center;gap:4px;margin-top:6px}
+.pub-list{display:flex;flex-direction:column;gap:10px;margin-top:2rem}
+
+/* ── TEAM CARDS (homepage mini cards) ── */
+.team-mini-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:16px;margin-top:2.5rem}
+.team-mini-card{
+  background:var(--white);border:1px solid var(--border);
+  border-radius:var(--radius-lg);overflow:hidden;text-align:center;
+  cursor:pointer;transition:box-shadow .2s,border-color .2s;
+}
+.team-mini-card:hover{border-color:#8aaad6;box-shadow:0 6px 20px rgba(28,53,103,.1)}
+.team-mini-avatar{
+  width:100%;aspect-ratio:3/4;
+  background:linear-gradient(160deg,#dce5f5 0%,#b8c8e8 100%);
+  overflow:hidden;position:relative;
+}
+.team-mini-avatar img{
+  width:100%;height:100%;
+  object-fit:cover;
+  object-position:center 5%;
+  display:block;
+  filter:contrast(1.08) brightness(1.04) saturate(1.1);
+  transition:transform .3s ease;
+}
+.team-mini-card:hover .team-mini-avatar img{transform:scale(1.05)}
+.team-mini-info{padding:12px 10px 14px}
+.team-mini-info h4{font-size:13px;font-weight:600;margin-bottom:3px;color:var(--ink)}
+.team-mini-info p{font-size:11px;color:var(--ink-muted)}
+
+/* ── PEOPLE FULL PORTRAIT CARDS ── */
+.people-grid{display:grid;grid-template-columns:1fr;gap:2.5rem;margin-top:2.5rem}
+.person-card{
+  background:var(--white);border:1px solid var(--border);
+  border-radius:var(--radius-lg);overflow:hidden;
+  display:grid;grid-template-columns:260px 1fr;
+}
+.person-photo{
+  position:relative;
+  background:linear-gradient(170deg,#dce5f5 0%,#b8c8e8 100%);
+  min-height:300px;overflow:hidden;
+  display:flex;align-items:flex-end;justify-content:center;
+}
+.person-photo img{
+  width:100%;height:100%;
+  object-fit:cover;
+  object-position:center 5%;
+  display:block;
+  filter:contrast(1.06) brightness(1.03) saturate(1.08);
+}
+.person-info{padding:2rem 2.25rem}
+.person-role{font-family:var(--mono);font-size:11px;font-weight:500;color:var(--gold);letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+.person-info h3{font-family:var(--serif);font-size:26px;font-weight:400;margin-bottom:1rem;color:var(--ink)}
+.person-info p{font-size:13.5px;color:var(--ink-mid);line-height:1.75}
+
+/* COLLABORATORS */
+.collab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin-top:2rem}
+.collab-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.25rem 1.5rem;display:flex;flex-direction:column;gap:8px;transition:border-color .2s}
+.collab-card:hover{border-color:#8aaad6}
+.collab-name{font-size:15px;font-weight:600;color:var(--ink)}
+.collab-uni{font-size:13px;color:var(--ink-muted)}
+.collab-link{margin-top:4px;font-size:12px;font-weight:500;color:var(--gold-dark);text-decoration:none;display:inline-flex;align-items:center;gap:4px}
+.collab-link:hover{text-decoration:underline}
+
+/* FUNDING */
+.funding-grid{display:flex;flex-direction:column;gap:1.5rem;margin-top:2rem}
+.funding-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius-lg);padding:2rem;display:grid;grid-template-columns:auto 1fr;gap:1.5rem;align-items:start}
+.funding-badge{width:52px;height:52px;border-radius:12px;background:var(--gold-light);display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0}
+.funding-card h3{font-size:15px;font-weight:600;margin-bottom:8px;color:var(--ink)}
+.funding-card p{font-size:13px;color:var(--ink-muted);line-height:1.65}
+.funding-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;margin-top:2.5rem}
+.contact-form{display:flex;flex-direction:column;gap:1rem}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{font-size:12px;font-weight:500;color:var(--ink-muted);display:block;margin-bottom:5px;text-transform:uppercase;letter-spacing:.05em}
+input[type=text],input[type=email],select,textarea{width:100%;padding:10px 14px;font-size:14px;font-family:var(--sans);background:var(--white);border:1px solid var(--border);border-radius:8px;color:var(--ink);transition:border-color .15s,box-shadow .15s;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(28,53,103,.1)}
+textarea{resize:vertical;min-height:110px}
+select{appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24'%3E%3Cpath fill='%236b7068' d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+.contact-info-card{background:var(--navy-pale);border:1px solid #b8c8e8;border-radius:var(--radius-lg);padding:2rem}
+.contact-info-card h3{font-family:var(--serif);font-size:22px;font-weight:400;margin-bottom:1.25rem}
+.contact-row{display:flex;align-items:flex-start;gap:12px;margin-bottom:1rem}
+.contact-icon{width:36px;height:36px;background:var(--navy-light);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.contact-row-text strong{font-size:13px;font-weight:600;display:block;color:var(--ink)}
+.contact-row-text span{font-size:13px;color:var(--ink-muted)}
+
+/* FACILITIES */
+.facilities-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:2.5rem}
+.facility-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.5rem;display:flex;align-items:center;gap:16px;transition:border-color .2s}
+.facility-card:hover{border-color:#8aaad6}
+.facility-icon{width:50px;height:50px;border-radius:12px;background:var(--navy-light);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.facility-card h4{font-size:15px;font-weight:600;margin-bottom:3px}
+.facility-card p{font-size:13px;color:var(--ink-muted)}
+
+/* JOIN CTA */
+.join-cta{background:var(--green);border-radius:var(--radius-lg);padding:3rem;text-align:center;color:white;margin-top:4rem}
+.join-cta h2{font-family:var(--serif);font-size:30px;font-weight:400;margin-bottom:.75rem}
+.join-cta p{color:rgba(255,255,255,.75);max-width:460px;margin:0 auto 2rem;font-size:15px;line-height:1.7}
+.join-btns{display:flex;gap:10px;justify-content:center}
+
+/* PAGE HEADER */
+/* PAGE HEADER — replaced by .page-hero */
+
+/* GALLERY */
+.gallery-tabs{display:flex;gap:8px;margin-bottom:2rem;flex-wrap:wrap}
+.tab-btn{font-size:13px;font-weight:500;padding:7px 16px;border-radius:20px;border:1px solid var(--border);background:var(--white);cursor:pointer;color:var(--ink-mid);transition:all .15s;font-family:var(--sans)}
+.tab-btn.active{background:var(--green);color:white;border-color:var(--green)}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.gallery-cell{border-radius:12px;overflow:hidden;background:#0f1e45;border:1px solid var(--border);min-height:200px;display:flex;align-items:center;justify-content:center;position:relative}
+.gallery-cell img{width:100%;height:100%;object-fit:cover;display:block;filter:contrast(1.06) saturate(1.05) brightness(0.78)}
+.gallery-caption{position:absolute;bottom:0;left:0;right:0;padding:.9rem 1rem;background:linear-gradient(to top,rgba(12,28,64,0.82) 0%,transparent 100%);z-index:2}
+.gallery-caption-label{font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:#f0c040;margin-bottom:3px}
+.gallery-caption-title{font-size:13px;font-weight:500;color:white;line-height:1.3}
+.gallery-caption-sub{font-size:11px;color:rgba(255,255,255,.65);margin-top:2px}
+.g-placeholder{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--navy-mid);font-size:13px;padding:1rem;text-align:center;width:100%;height:180px}
+.g-placeholder span:first-child{font-size:40px}
+
+/* FOOTER */
+footer{background:var(--ink);color:rgba(255,255,255,.6);padding:3.5rem 2rem 2rem}
+.footer-inner{max-width:1020px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:2.5rem}
+.footer-logo-img{height:44px;object-fit:contain;margin-bottom:1.25rem;filter:brightness(0) invert(1);opacity:.65;display:block}
+.footer-brand{display:flex;align-items:center;gap:12px;margin-bottom:.5rem}
+.footer-crest{width:46px;height:46px;object-fit:contain;flex-shrink:0}
+.footer-wordmark-wrap strong{display:block;font-size:13px;font-weight:600;color:rgba(255,255,255,.9);line-height:1.3}
+.footer-wordmark-wrap span{font-size:11px;color:rgba(255,255,255,.5)}
+.footer-desc{font-size:13px;line-height:1.65;max-width:240px;margin-top:.5rem}
+footer h5{font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.08em;color:rgba(255,255,255,.4);margin-bottom:1rem}
+footer ul{list-style:none;display:flex;flex-direction:column;gap:7px}
+footer ul li a{font-size:13px;color:rgba(255,255,255,.55);text-decoration:none;cursor:pointer;transition:color .15s}
+footer ul li a:hover{color:white}
+.footer-contact{font-size:13px;line-height:2}
+.footer-bottom{max-width:1020px;margin:2.5rem auto 0;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,.1);display:flex;justify-content:space-between;font-size:12px}
+.view-all-row{display:flex;align-items:center;justify-content:space-between;margin-top:0}
+
+/* ════════════════════════════════
+   RESPONSIVE — TABLET (≤900px)
+════════════════════════════════ */
+@media(max-width:900px){
+  /* Nav */
+  nav{padding:0 1.25rem;height:auto;min-height:60px;flex-wrap:wrap;gap:.5rem;padding-top:.75rem;padding-bottom:.75rem}
+  .nav-wordmark strong{font-size:12px}
+  .nav-wordmark span{display:none}
+  .nav-links a{font-size:12px;padding:5px 9px}
+  .nav-cta{font-size:12px;padding:7px 14px}
+
+  /* Hero */
+  .hero{min-height:auto}
+  .hero-inner{grid-template-columns:1fr;gap:2rem;padding:3.5rem 1.5rem 0}
+  .hero-visual{min-height:280px;border-radius:14px 14px 0 0}
+  .hero-visual img{min-height:280px}
+  .hero h1{font-size:36px}
+  .hero-sub{font-size:14px;max-width:100%}
+
+  /* Stat bar */
+  .stat-bar-inner{grid-template-columns:repeat(2,1fr);gap:.75rem}
+
+  /* Section */
+  .section{padding:3rem 0}
+  h2.section-title{font-size:26px}
+
+  /* Research grid */
+  .research-grid{grid-template-columns:1fr}
+
+  /* Person card */
+  .person-card{grid-template-columns:180px 1fr}
+  .person-info{padding:1.5rem}
+  .person-info h3{font-size:20px}
+
+  /* Contact */
+  .contact-grid{grid-template-columns:1fr;gap:2rem}
+  .form-row{grid-template-columns:1fr}
+
+  /* Facilities */
+  .facilities-grid{grid-template-columns:1fr}
+
+  /* Theme sections */
+  .theme-inner{grid-template-columns:1fr;min-height:auto}
+  .theme-inner.reverse{direction:ltr}
+  .theme-img{min-height:260px;padding:1rem}
+  .theme-img-frame img{min-height:240px}
+  .theme-body{padding:2rem 2rem}
+  .theme-body h2{font-size:28px}
+  .theme-body p{font-size:14px}
+
+  /* Footer */
+  .footer-inner{grid-template-columns:1fr 1fr;gap:1.5rem}
+
+  /* Gallery */
+  .gallery-grid{grid-template-columns:repeat(2,1fr)}
+
+  /* Join cinematic */
+  .join-cinematic-inner{grid-template-columns:1fr !important;gap:2rem !important}
+
+  /* Page hero */
+  .page-hero{min-height:240px}
+  .page-hero h1{font-size:36px}
+  .page-hero-inner{padding:2rem 1.5rem}
+
+  /* Collab grid */
+  .collab-grid{grid-template-columns:1fr}
+
+  /* Team mini */
+  .team-mini-grid{grid-template-columns:repeat(3,1fr)}
+}
+
+/* ════════════════════════════════
+   RESPONSIVE — MOBILE (≤600px)
+════════════════════════════════ */
+@media(max-width:600px){
+  /* Nav — hamburger style */
+  nav{padding:.75rem 1rem;height:auto;flex-wrap:wrap;gap:.5rem;position:sticky;top:0}
+  .nav-brand{width:100%}
+  .nav-wordmark strong{font-size:11.5px}
+  .nav-links{width:100%;overflow-x:auto;gap:.1rem;padding-bottom:.25rem;flex-wrap:nowrap;-webkit-overflow-scrolling:touch}
+  .nav-links::-webkit-scrollbar{height:2px}
+  .nav-links a{font-size:11px;padding:5px 8px;white-space:nowrap}
+  .nav-cta{display:none}
+
+  /* Hero */
+  .hero-inner{padding:2.5rem 1rem 0;gap:1.5rem}
+  .hero h1{font-size:28px;line-height:1.15}
+  .hero-sub{font-size:13px}
+  .hero-badge{font-size:11px}
+  .hero-btns .btn{font-size:13px;padding:9px 16px}
+  .hero-visual{min-height:220px;border-radius:12px 12px 0 0}
+  .hero-visual img{min-height:220px}
+
+  /* Stat bar */
+  .stat-bar{padding:1.25rem 1rem}
+  .stat-bar-inner{grid-template-columns:repeat(2,1fr);gap:.5rem}
+  .stat-num{font-size:28px}
+  .stat-lbl{font-size:11px}
+
+  /* Container */
+  .container{padding:0 1rem}
+
+  /* Sections */
+  .section{padding:2.5rem 0}
+  h2.section-title{font-size:22px}
+  .section-body{font-size:14px}
+
+  /* Research grid */
+  .research-grid{grid-template-columns:1fr;gap:.75rem}
+
+  /* Publications */
+  .pub-item{flex-direction:column;gap:.75rem}
+  .pub-year{align-self:flex-start}
+
+  /* Team mini */
+  .team-mini-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+
+  /* Person card — stack vertically on mobile */
+  .person-card{grid-template-columns:1fr;grid-template-rows:220px auto}
+  .person-photo{min-height:220px}
+  .person-info{padding:1.25rem}
+  .person-info h3{font-size:18px}
+  .person-info p{font-size:13px}
+
+  /* Facilities */
+  .facilities-grid{grid-template-columns:1fr;gap:10px}
+
+  /* Contact */
+  .contact-grid{grid-template-columns:1fr;gap:1.5rem;margin-top:1.5rem}
+  .form-row{grid-template-columns:1fr}
+
+  /* Funding */
+  .funding-card{grid-template-columns:1fr;gap:1rem}
+  .funding-badge{width:44px;height:44px;font-size:20px}
+
+  /* Collab grid */
+  .collab-grid{grid-template-columns:1fr;gap:10px}
+
+  /* Theme sections */
+  .theme-inner{grid-template-columns:1fr;min-height:auto}
+  .theme-inner.reverse{direction:ltr}
+  .theme-img{min-height:220px;padding:.75rem}
+  .theme-img-frame img{min-height:200px}
+  .theme-num{top:1.5rem;left:1.5rem;font-size:10px;padding:3px 10px}
+  .theme-body{padding:1.5rem 1.25rem}
+  .theme-body h2{font-size:24px}
+  .theme-body p{font-size:13px;max-width:100%}
+  .theme-methods-label{font-size:9px}
+  .theme-tag{font-size:11px;padding:4px 10px}
+
+  /* Gallery */
+  .gallery-grid{grid-template-columns:1fr;gap:10px}
+
+  /* Footer */
+  .footer-inner{grid-template-columns:1fr;gap:1.5rem}
+  .footer-bottom{flex-direction:column;gap:.5rem;font-size:11px}
+
+  /* Page hero */
+  .page-hero{min-height:200px}
+  .page-hero h1{font-size:28px}
+  .page-hero p{font-size:13px}
+  .page-hero-inner{padding:1.75rem 1rem}
+
+  /* Join CTA */
+  .join-cta{padding:2rem 1.25rem;margin-top:2rem}
+  .join-cta h2{font-size:22px}
+  .join-btns{flex-direction:column;align-items:center}
+
+  /* Cinematic join section */
+  .join-cinematic-inner{grid-template-columns:1fr !important;gap:1.5rem !important;padding:2.5rem 1rem !important}
+  .join-cinematic-inner > div:first-child .join-heading{font-size:32px !important}
+
+  /* Theme reverse — always image on top on mobile */
+  .theme-inner.reverse .theme-img{order:-1}
+  .theme-inner.reverse .theme-body{order:0}
+
+  /* Join cinematic heading size */
+  .join-cinematic-inner [style*="font-size:46px"]{font-size:30px !important}
+  .join-cinematic-inner p{max-width:100% !important}
+}
+
+/* ── ALTERNATING RESEARCH THEMES ── */
+.theme-section{background:#f5f0e8;border-bottom:1px solid #e8e0d0}
+.theme-section:nth-child(even){background:#f0ebe0}
+.theme-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;min-height:340px}
+.theme-inner.reverse{direction:rtl}
+.theme-inner.reverse > *{direction:ltr}
+.theme-img{
+  position:relative;overflow:hidden;min-height:320px;
+  padding:1.25rem;
+  display:flex;align-items:stretch;
+}
+.theme-img-frame{
+  position:relative;width:100%;border-radius:14px;overflow:hidden;
+  box-shadow:0 6px 28px rgba(12,28,64,.2), 0 2px 6px rgba(12,28,64,.1);
+  border:3px solid rgba(255,255,255,.18);
+}
+.theme-img-frame img{
+  width:100%;height:100%;min-height:280px;
+  object-fit:cover;display:block;
+  filter:brightness(0.72) saturate(1.1) contrast(1.05);
+}
+/* Per-theme colour overlays */
+.overlay-01,.overlay-02,.overlay-03,.overlay-04{position:absolute;inset:0;z-index:1;pointer-events:none}
+.overlay-01{background:linear-gradient(135deg,rgba(28,53,103,0.58) 0%,rgba(200,148,14,0.32) 100%)}
+.overlay-02{background:linear-gradient(135deg,rgba(6,42,34,0.62) 0%,rgba(28,53,103,0.38) 100%)}
+.overlay-03{background:linear-gradient(135deg,rgba(80,20,5,0.60) 0%,rgba(28,53,103,0.32) 100%)}
+.overlay-04{background:linear-gradient(135deg,rgba(13,50,10,0.58) 0%,rgba(200,148,14,0.32) 100%)}
+/* Vignette inner shadow */
+.theme-img-frame::after{
+  content:'';position:absolute;inset:0;
+  box-shadow:inset 0 0 60px rgba(0,0,0,0.35);
+  border-radius:18px;z-index:2;pointer-events:none;
+}
+.theme-num{
+  position:absolute;top:2rem;left:2rem;
+  background:rgba(12,28,64,.75);
+  backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,.22);
+  color:white;font-family:var(--mono);font-size:11px;font-weight:500;
+  padding:4px 12px;border-radius:7px;letter-spacing:.06em;z-index:3;
+}
+.theme-body{display:flex;flex-direction:column;justify-content:center;padding:2.5rem 3rem;background:#f5f0e8}
+.theme-icon-wrap{width:42px;height:42px;background:rgba(200,148,14,.15);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:1rem}
+.theme-eyebrow{display:flex;align-items:center;gap:.75rem;margin-bottom:1rem}
+.theme-eyebrow-line{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.theme-body h2{font-family:var(--serif);font-size:36px;font-weight:400;line-height:1.1;color:#0f1e2e;margin-bottom:1rem}
+.theme-body p{font-size:14px;color:#3a3d4a;line-height:1.7;margin-bottom:1.25rem;max-width:380px}
+.theme-methods-label{font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:#6b7068;margin-bottom:.6rem}
+.theme-tags{display:flex;flex-wrap:wrap;gap:6px}
+.theme-tag{display:inline-block;font-size:12px;font-weight:400;padding:5px 13px;border-radius:20px;background:transparent;border:1px solid #bbb5a8;color:#3a3d4a;font-family:var(--sans)}
+
+/* ── PAGE HERO BANNERS ── */
+.page-hero{
+  position:relative;overflow:hidden;
+  min-height:340px;display:flex;align-items:flex-end;
+  border-bottom:1px solid var(--border);
+}
+.page-hero-bg{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;object-position:center 40%;
+  display:block;filter:brightness(0.38) saturate(1.1);z-index:0;
+}
+.page-hero-overlay{
+  position:absolute;inset:0;z-index:1;
+  background:linear-gradient(
+    to bottom,
+    rgba(12,28,64,0.55) 0%,
+    rgba(12,28,64,0.72) 60%,
+    rgba(12,28,64,0.88) 100%
+  );
+}
+.page-hero-inner{
+  position:relative;z-index:2;
+  max-width:1020px;margin:0 auto;width:100%;
+  padding:3rem 2rem;
+}
+.page-hero-label{
+  font-family:var(--mono);font-size:11px;font-weight:500;
+  letter-spacing:.12em;text-transform:uppercase;
+  color:#f0c040;margin-bottom:.6rem;
+}
+.page-hero h1{
+  font-family:var(--serif);font-size:52px;font-weight:400;
+  line-height:1.05;color:white;margin-bottom:.75rem;
+}
+.page-hero p{
+  font-size:15px;color:rgba(255,255,255,.72);
+  max-width:580px;line-height:1.7;
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand" onclick="showPage('home')">
+    <img src="https://fungianddisease.unimol.it/wp-content/uploads/2026/03/logo_unimol-removebg-preview.png"
+      alt="Unimol crest" class="nav-crest"
+      onerror="this.style.display='none'">
+    <div class="nav-wordmark">
+      <strong>Unimol — Dipartimento Agricoltura, Ambiente e Alimenti</strong>
+      <span>Laboratory of Plant Pathology and Molecular Mycology</span>
+    </div>
+  </div>
+  <div class="nav-links">
+    <a onclick="showPage('home')" id="nav-home" class="active">Home</a>
+    <a onclick="showPage('people')" id="nav-people">People</a>
+    <a onclick="showPage('research')" id="nav-research">Research</a>
+    <a onclick="showPage('publications')" id="nav-publications">Publications</a>
+    <a onclick="showPage('collaborators')" id="nav-collaborators">Collaborators</a>
+    <a onclick="showPage('funding')" id="nav-funding">Funding</a>
+  </div>
+  <button class="nav-cta" onclick="showPage('contact')">Contact us</button>
+</nav>
+
+<!-- ══════════ HOME ══════════ -->
+<div id="page-home" class="page active">
+
+  <!-- HERO -->
+  <div class="hero">
+    <!-- background image -->
+    <img class="hero-bg"
+      src="https://images.unsplash.com/photo-1507413245164-6160d8298b31?w=1600&q=85"
+      alt="Science laboratory background"
+      onerror="this.style.display='none'">
+    <!-- blue colour overlay -->
+    <div class="hero-overlay"></div>
+
+    <div class="hero-inner">
+      <div>
+        <div class="hero-badge"><span class="hero-badge-dot"></span>University of Molise · Campobasso, Italy</div>
+        <h1>Laboratory of<br><em>Plant Pathology</em><br>&amp; Molecular Mycology</h1>
+        <p class="hero-sub">We are the mycology lab at the University of Molise. Our research focuses on fungi of biotechnological and medical interest — using genetics, genomics, CRISPR, and host–microbe interaction approaches.</p>
+        <div class="hero-btns">
+          <button class="btn" style="background:#f0c040;color:#0f1e2e;font-weight:600" onclick="showPage('research')">Our research →</button>
+          <button class="btn" style="background:rgba(255,255,255,.12);color:white;border:1px solid rgba(255,255,255,.3)" onclick="showPage('publications')">Publications</button>
+          <button class="btn" style="background:rgba(255,255,255,.12);color:white;border:1px solid rgba(255,255,255,.3)" onclick="showPage('contact')">Join the lab</button>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img
+          src="https://fungianddisease.unimol.it/wp-content/uploads/2026/04/gruppo-1.png"
+          alt="Mycology Lab team at University of Molise"
+          onerror="this.parentElement.innerHTML='<div style=width:100%;height:420px;display:flex;align-items:center;justify-content:center;font-size:13px;color:#2d9e6b>Team photo</div>'">
+        <div style="position:absolute;bottom:1.25rem;left:1.25rem;z-index:2;background:rgba(12,28,64,0.72);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,0.15);border-radius:8px;padding:8px 14px">
+          <div style="font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#f0c040;margin-bottom:2px">The team</div>
+          <div style="font-size:12px;font-weight:500;color:white">Mycology Lab · Unimol, Campobasso</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <div class="stat-bar">
+    <div class="stat-bar-inner">
+      <div><div class="stat-num">7+</div><div class="stat-lbl">Team members</div></div>
+      <div><div class="stat-num">4</div><div class="stat-lbl">Research pillars</div></div>
+      <div><div class="stat-num">12+</div><div class="stat-lbl">Publications</div></div>
+      <div><div class="stat-num">7</div><div class="stat-lbl">Int'l collaborators</div></div>
+    </div>
+  </div>
+
+  <!-- Research — alternating full-width theme sections -->
+  <div style="background:#f5f0e8;padding:2.5rem 0 1rem">
+    <div style="max-width:1020px;margin:0 auto;padding:0 2rem">
+      <div class="section-label">Research focus</div>
+      <h2 class="section-title">Four pillars of fungal science</h2>
+      <p class="section-body">Our research spans genetics, genomics, host–microbe interactions, and biotechnology — from bench to field.</p>
+    </div>
+  </div>
+
+  <!-- THEME 01 — image left, text right -->
+  <div class="theme-section">
+    <div class="theme-inner">
+      <div class="theme-img">
+        <div class="theme-img-frame">
+          <img src="https://images.unsplash.com/photo-1614935151651-0bea6508db6b?w=900&q=85" alt="CRISPR gene editing genetics laboratory"
+            onerror="this.parentElement.style.background='#0d1a2e'">
+          <div class="overlay-01"></div>
+        </div>
+        <div class="theme-num">/ 01</div>
+      </div>
+      <div class="theme-body">
+        <div class="theme-eyebrow">
+          <div class="theme-icon-wrap">🧬</div>
+          <span class="theme-eyebrow-line">— Theme 01</span>
+        </div>
+        <h2>Genetics of Fungi</h2>
+        <p>We dissect fungal gene function through forward and reverse genetic screens, classical Mendelian crosses, and precision CRISPR-Cas9 editing — building the toolkits needed to ask sharper questions about fungal biology.</p>
+        <div class="theme-methods-label">Methods &amp; approaches</div>
+        <div class="theme-tags">
+          <span class="theme-tag">Forward genetics</span>
+          <span class="theme-tag">Reverse genetics</span>
+          <span class="theme-tag">Mutant screen</span>
+          <span class="theme-tag">CRISPR Cas9</span>
+          <span class="theme-tag">Mendelian crosses</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- THEME 02 — text left, image right -->
+  <div class="theme-section">
+    <div class="theme-inner reverse">
+      <div class="theme-img">
+        <div class="theme-img-frame">
+          <img src="https://images.unsplash.com/photo-1576086213369-97a306d36557?w=900&q=85" alt="Yeast cells under microscope — Genomics"
+            onerror="this.parentElement.style.background='#062a22'">
+          <div class="overlay-02"></div>
+        </div>
+        <div class="theme-num">/ 02</div>
+      </div>
+      <div class="theme-body">
+        <div class="theme-eyebrow">
+          <div class="theme-icon-wrap">🔬</div>
+          <span class="theme-eyebrow-line">— Theme 02</span>
+        </div>
+        <h2>Genomics &amp; Transcriptomics</h2>
+        <p>Sequencing whole fungal genomes and reading their transcriptional responses. We trace evolutionary trajectories through phylogenetic and phylogenomic comparison across pathogenic and beneficial yeasts.</p>
+        <div class="theme-methods-label">Methods &amp; approaches</div>
+        <div class="theme-tags">
+          <span class="theme-tag">Genome sequencing</span>
+          <span class="theme-tag">Phylogenomics</span>
+          <span class="theme-tag">Transcriptomics</span>
+          <span class="theme-tag">RNA-seq</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- THEME 03 — image left, text right -->
+  <div class="theme-section">
+    <div class="theme-inner">
+      <div class="theme-img">
+        <div class="theme-img-frame">
+          <img src="https://images.unsplash.com/photo-1628595351029-c2bf17511435?w=900&q=85" alt="Fluorescence microscopy cells — Host Microbe Interactions"
+            onerror="this.parentElement.style.background='#1a0a04'">
+          <div class="overlay-03"></div>
+        </div>
+        <div class="theme-num">/ 03</div>
+      </div>
+      <div class="theme-body">
+        <div class="theme-eyebrow">
+          <div class="theme-icon-wrap">🦠</div>
+          <span class="theme-eyebrow-line">— Theme 03</span>
+        </div>
+        <h2>Host–Microbe Interactions</h2>
+        <p>From the human skin microbiome to the plant rhizosphere — we study how beneficial yeasts and pathogenic fungi engage with their hosts, and how hosts respond. Our models include Malassezia, Cryptococcus, and Candida auris.</p>
+        <div class="theme-methods-label">Methods &amp; approaches</div>
+        <div class="theme-tags">
+          <span class="theme-tag">Malassezia</span>
+          <span class="theme-tag">Cryptococcus</span>
+          <span class="theme-tag">Candida auris</span>
+          <span class="theme-tag">Biocontrol yeasts</span>
+          <span class="theme-tag">Host response</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- THEME 04 — text left, image right -->
+  <div class="theme-section">
+    <div class="theme-inner reverse">
+      <div class="theme-img">
+        <div class="theme-img-frame">
+          <img src="https://images.unsplash.com/photo-1576671081837-49000212a370?w=900&q=85" alt="Fungal metabolomics laboratory biotechnology"
+            
+            onerror="this.parentElement.style.background='#0d1f08'">
+          <div class="overlay-04"></div>
+        </div>
+        <div class="theme-num">/ 04</div>
+      </div>
+      <div class="theme-body">
+        <div class="theme-eyebrow">
+          <div class="theme-icon-wrap">⚗️</div>
+          <span class="theme-eyebrow-line">— Theme 04</span>
+        </div>
+        <h2>Fungal Biotechnology</h2>
+        <p>Translating discovery into application: fungal identification, antagonistic bioassays, bioformulate development, and metabolomic profiling of the bioactive molecules fungi produce.</p>
+        <div class="theme-methods-label">Methods &amp; approaches</div>
+        <div class="theme-tags">
+          <span class="theme-tag">Fungal ID</span>
+          <span class="theme-tag">Bioformulates</span>
+          <span class="theme-tag">Metabolomics</span>
+          <span class="theme-tag">Bioassays</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="background:#f5f0e8;padding:2rem 0 3rem;text-align:center;border-bottom:1px solid #e8e0d0">
+    <button class="btn btn-outline" onclick="showPage('research')">Explore all research →</button>
+  </div>
+
+  <hr class="divider">
+
+  <!-- Latest pubs -->
+  <div class="section section-alt">
+    <div class="container">
+      <div class="section-label">Latest publications</div>
+      <h2 class="section-title">Recent work from the lab</h2>
+      <div class="pub-list">
+        <div class="pub-item"><span class="pub-year">2026</span><div><h4>The skin commensal yeast Malassezia promotes tissue homeostasis via the aryl hydrocarbon receptor</h4><div class="pub-meta">bioRxiv preprint · April 2026</div><a class="pub-link" href="https://www.biorxiv.org/content/10.1101/2025.03.26.645515v1" target="_blank">Read paper ↗</a></div></div>
+        <div class="pub-item"><span class="pub-year">2026</span><div><h4>Candida auris skin tropism and antifungal resistance are mediated by carbonic anhydrase Nce103</h4><div class="pub-meta">Nature Microbiology · April 2026</div><a class="pub-link" href="https://doi.org/10.1038/s41564-025-02189-z" target="_blank">Read paper ↗</a></div></div>
+        <div class="pub-item"><span class="pub-year">2026</span><div><h4>Bee-friendly approach to strawberry grey mould biocontrol with the yeast Papiliotrema terrestris</h4><div class="pub-meta">BioControl · April 2026</div><a class="pub-link" href="https://link.springer.com/article/10.1007/s10526-025-10347-9" target="_blank">Read paper ↗</a></div></div>
+      </div>
+      <div style="margin-top:1.5rem"><button class="btn btn-outline" onclick="showPage('publications')">View all publications →</button></div>
+    </div>
+  </div>
+
+
+  <hr class="divider">
+
+  <!-- Team grid — 3:4 portrait cards -->
+  <div class="section">
+    <div class="container">
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:2.5rem">
+        <div>
+          <div class="section-label">Our team</div>
+          <h2 class="section-title" style="margin-bottom:0">Meet the researchers</h2>
+        </div>
+        <button class="btn btn-outline" onclick="showPage('people')">View all →</button>
+      </div>
+      <div class="team-mini-grid">
+        <div class="team-mini-card" onclick="showPage('people')">
+          <div class="team-mini-avatar"><img src="https://fungianddisease.unimol.it/wp-content/uploads/2026/04/ianiri-removebg-preview.png" alt="Giuseppe Ianiri"></div>
+          <div class="team-mini-info"><h4>Giuseppe Ianiri</h4><p>Associate Professor</p></div>
+        </div>
+        <div class="team-mini-card" onclick="showPage('people')">
+          <div class="team-mini-avatar"><img src="https://fungianddisease.unimol.it/wp-content/uploads/2026/04/castoria-removebg-preview-256x300.png" alt="Raffaello Castoria"></div>
+          <div class="team-mini-info"><h4>Raffaello Castoria</h4><p>Full Professor</p></div>
+        </div>
+        <div class="team-mini-card" onclick="showPage('people')">
+          <div class="team-mini-avatar"><img src="https://fungianddisease.unimol.it/wp-content/uploads/2026/03/NGOLONG-e1773913611711-removebg-preview-225x300.png" alt="Ngolong Ngea Guillaume Legrand"></div>
+          <div class="team-mini-info"><h4>Ngolong Ngea G.L.</h4><p>Post Doctorate</p></div>
+        </div>
+        <div class="team-mini-card" onclick="showPage('people')">
+          <div class="team-mini-avatar"><img src="https://fungianddisease.unimol.it/wp-content/uploads/2026/03/SAMUELE-removebg-preview-139x300.png" alt="Samuele Doganiero"></div>
+          <div class="team-mini-info"><h4>Samuele Doganiero</h4><p>PhD Student</p></div>
+        </div>
+        <div class="team-mini-card" onclick="showPage('people')">
+          <div class="team-mini-avatar"><img src="https://fungianddisease.unimol.it/wp-content/uploads/2026/03/FILIPPO-removebg-preview-291x300.png" alt="Filippo Di Virgilio"></div>
+          <div class="team-mini-info"><h4>Filippo Di Virgilio</h4><p>PhD Student</p></div>
+        </div>
+        <div class="team-mini-card" onclick="showPage('people')">
+          <div class="team-mini-avatar"><img src="https://fungianddisease.unimol.it/wp-content/uploads/2026/04/Carelle_Giselle-removebg-preview-300x261.png" alt="Carelle Giselle"></div>
+          <div class="team-mini-info"><h4>Carelle Giselle</h4><p>PhD Student</p></div>
+        </div>
+        <div class="team-mini-card" onclick="showPage('people')">
+          <div class="team-mini-avatar"><img src="https://fungianddisease.unimol.it/wp-content/uploads/2026/03/ERIKA-removebg-preview-169x300.png" alt="Erica Patriarca"></div>
+          <div class="team-mini-info"><h4>Erica Patriarca</h4><p>Post-grad Fellow</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- Facilities -->
+  <div class="section section-alt">
+    <div class="container">
+      <div class="section-label">Infrastructure</div>
+      <h2 class="section-title">Our facilities</h2>
+      <div class="facilities-grid">
+        <div class="facility-card"><div class="facility-icon">🌿</div><div><h4>Plant pathology lab</h4><p>Plant–pathogen interaction studies and biocontrol trials</p></div></div>
+        <div class="facility-card"><div class="facility-icon">🔬</div><div><h4>Biotechnology lab</h4><p>Molecular biology, CRISPR and genomics workflows</p></div></div>
+        <div class="facility-card"><div class="facility-icon">🌡️</div><div><h4>Climatic chambers</h4><p>Controlled environment growth and stress experiments</p></div></div>
+        <div class="facility-card"><div class="facility-icon">🔭</div><div><h4>Microscopy suite</h4><p>Light, fluorescence and electron microscopy</p></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Join — cinematic full-width section matching screenshot 3 -->
+  <div style="position:relative;overflow:hidden;min-height:460px;display:flex;align-items:center">
+    <img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=1400&q=80" alt="Fungal network background"
+      style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.45) saturate(1.3)"
+      onerror="this.parentElement.style.background='#0c1c40'">
+    <div style="position:absolute;inset:0;background:linear-gradient(to right,rgba(12,28,64,.85) 0%,rgba(12,28,64,.4) 55%,transparent 100%)"></div>
+    <div class="join-cinematic-inner" style="position:relative;z-index:2;max-width:1020px;margin:0 auto;padding:4rem 2rem;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center">
+      <!-- Left: headline -->
+      <div>
+        <div style="font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:#f0c040;margin-bottom:1rem">— Join the lab</div>
+        <div style="font-family:var(--serif);font-size:46px;font-weight:400;color:white;line-height:1.1;margin-bottom:1.25rem">Curious about<br><em style="font-style:italic;color:#f0c040">fungi?</em> So are we.</div>
+        <p style="font-size:15px;color:rgba(255,255,255,.72);line-height:1.7;max-width:380px">We offer master thesis projects, and welcome enquiries about PhD and postdoctoral positions. Reach out — every great discovery starts with a question.</p>
+      </div>
+      <!-- Right: position cards -->
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div style="background:rgba(255,255,255,.95);border-radius:var(--radius-lg);padding:1.5rem 1.75rem">
+          <div style="font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--navy);margin-bottom:8px">Master students</div>
+          <div style="font-family:var(--serif);font-size:20px;color:var(--ink);margin-bottom:.75rem">Master thesis projects<br>available year-round.</div>
+          <button class="btn btn-outline" style="font-size:13px;padding:7px 16px" onclick="showPage('contact')">Get in touch →</button>
+        </div>
+        <div style="background:var(--navy-dark);border-radius:var(--radius-lg);padding:1.5rem 1.75rem">
+          <div style="font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:#f0c040;margin-bottom:8px">PhD &amp; Postdoc</div>
+          <div style="font-family:var(--serif);font-size:20px;color:white;margin-bottom:.75rem">Open enquiries for funded<br>research positions.</div>
+          <button class="btn btn-white" style="font-size:13px;padding:7px 16px" onclick="showPage('contact')">Contact us →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════ PEOPLE PAGE ══════════ -->
+<div id="page-people" class="page">
+  <div class="page-hero">
+    <img class="page-hero-bg"
+      src="https://images.unsplash.com/photo-1582719471384-894fbb16e074?w=1600&q=85"
+      alt="People background"
+      onerror="this.style.display='none'">
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-inner">
+      <div class="page-hero-label">Our team</div>
+      <h1>People</h1>
+      <p>The Mycology Lab brings together plant pathologists, geneticists, mycologists and bioinformaticians working at the frontier of fungal biology.</p>
+    </div>
+  </div>
+
+  <!-- Full team photo — cinematic banner -->
+  <div style="position:relative;overflow:hidden;height:460px;background:#0f1e45;border-bottom:1px solid var(--border)">
+    <img
+      src="https://fungianddisease.unimol.it/wp-content/uploads/2026/04/gruppo-1.png"
+      alt="Full Mycology Lab team photo"
+      style="width:100%;height:100%;object-fit:cover;object-position:center 22%;display:block;filter:contrast(1.1) brightness(0.95) saturate(1.15)"
+      onerror="this.parentElement.style.background='#0f1e45'">
+    <!-- gradient: dark only at very top for text, fully clear below 35% so all faces show -->
+    <div style="position:absolute;inset:0;background:linear-gradient(to bottom, rgba(12,28,64,0.68) 0%, rgba(12,28,64,0.2) 28%, transparent 40%)"></div>
+    <!-- text overlay — pushed to very top -->
+    <div style="position:absolute;top:1.5rem;left:50%;transform:translateX(-50%);width:100%;max-width:1020px;padding:0 2rem">
+      <div style="font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:#f0c040;margin-bottom:6px">The lab · Campobasso, Italy</div>
+      <div style="font-family:var(--serif);font-size:26px;font-weight:400;color:white;line-height:1.2">A dedicated team advancing<br><em style="font-style:italic;color:#f0c040">fungal science</em> at Unimol</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="container">
+      <div class="people-grid">
+
+        <div class="person-card" id="giuseppe-ianiri">
+          <div class="person-photo">
+            <img src="https://fungianddisease.unimol.it/wp-content/uploads/2026/04/ianiri-removebg-preview.png" alt="Giuseppe Ianiri" loading="eager">
+          </div>
+          <div class="person-info">
+            <div class="person-role">Associate Professor</div>
+            <h3>Giuseppe Ianiri</h3>
+            <p>Giuseppe received his bachelor and master degrees from the University of Molise in Agricultural Sciences. His PhD research explored genetic mechanisms underlying the antagonistic activity of basidiomycete yeasts, with 14 months training at the University of Missouri-Kansas City with Alexander Idnurm. He then spent three years as research associate there, before joining Joseph Heitman's lab at Duke University School of Medicine in February 2016 — working on Cryptococcus and Malassezia yeasts. He returned to Unimol as Researcher in August 2019, became RTDB (equivalent of Assistant Professor) in November 2022, and was appointed Associate Professor in November 2025. His research integrates genomics, transcriptomics, and functional genetics of basidiomycete biocontrol and pathogenic yeasts.</p>
+          </div>
+        </div>
+
+        <div class="person-card" id="raffaello-castoria">
+          <div class="person-photo">
+            <img src="https://fungianddisease.unimol.it/wp-content/uploads/2026/04/castoria-removebg-preview-256x300.png" alt="Raffaello Castoria" loading="eager">
+          </div>
+          <div class="person-info">
+            <div class="person-role">Full Professor</div>
+            <h3>Raffaello Castoria</h3>
+            <p>Raffaello Castoria is a Full Professor of Plant Pathology. His research focuses on the molecular and functional characterisation of mechanisms of action of microbial biocontrol agents. He is engaged in developing sustainable strategies for the prevention and detoxification of mycotoxins in food and feed chains, with a special focus on regulatory mechanisms underlying degradation and detoxification pathways. He is co-inventor of the YSY® technology — a patented microbe-based solution for plant protection.</p>
+          </div>
+        </div>
+
+        <div class="person-card" id="ngolong-ngea">
+          <div class="person-photo">
+            <img src="https://fungianddisease.unimol.it/wp-content/uploads/2026/03/NGOLONG-e1773913611711-removebg-preview-225x300.png" alt="Ngolong Ngea Guillaume Legrand" loading="eager">
+          </div>
+          <div class="person-info">
+            <div class="person-role">Post Doctorate</div>
+            <h3>Ngolong Ngea Guillaume Legrand</h3>
+            <p>Ngolong Ngea Guillaume Legrand (Ph.D.) is a scientist specialising in food safety, microbial biocontrol, and mycotoxin biodegradation. His research integrates molecular biology, biotechnology (CRISPR-Cas9), and microbial ecology to understand fundamental mechanisms and develop innovative yeast biocontrol strategies to control fungal pathogens and improve food quality. He has authored numerous peer-reviewed publications and collaborates internationally on cutting-edge approaches to sustainable food systems.</p>
+          </div>
+        </div>
+
+        <div class="person-card" id="filippo-di-virgilio">
+          <div class="person-photo">
+            <img src="https://fungianddisease.unimol.it/wp-content/uploads/2026/03/FILIPPO-removebg-preview-291x300.png" alt="Filippo Di Virgilio" loading="eager">
+          </div>
+          <div class="person-info">
+            <div class="person-role">PhD Student</div>
+            <h3>Filippo Di Virgilio</h3>
+            <p>Filippo Di Virgilio was born in Vasto, Italy, in 1997. He obtained a Master's Degree in Agricultural Sciences and Technologies at the University of Molise in 2022. He contributed to the TRANSIT project (Tracking the balance between polyphenols and Senescence for biotic stress tolerance In potaTo). Now in his 1st year of PhD in Agrifood Production Sciences, his research focuses on molecular mechanisms of heat stress adaptation in fungi, plant–pathogen interactions under heat stress, and beneficial fungi improving heat tolerance in plants. His hobbies include nature, literature, and current affairs podcasts.</p>
+          </div>
+        </div>
+
+        <div class="person-card" id="samuele-doganiero">
+          <div class="person-photo">
+            <img src="https://fungianddisease.unimol.it/wp-content/uploads/2026/03/SAMUELE-removebg-preview-139x300.png" alt="Samuele Doganiero" loading="eager">
+          </div>
+          <div class="person-info">
+            <div class="person-role">PhD Student</div>
+            <h3>Samuele Doganiero</h3>
+            <p>Samuele Doganiero was born in 1997. He obtained his Bachelor's and Master's degrees in Agricultural Sciences and Technologies, completing research traineeships in Kiel (Germany), Lodi (Italy), and at the University of Molise — studying biocontrol agents' modes of action, field efficacy, and crop safety. In 2023 he started a PhD in Food Production Sciences at Unimol, where his research focuses on the mode of action of the biocontrol agent Papiliotrema terrestris against foliar pathogens. In his free time he enjoys horticulture and reading.</p>
+          </div>
+        </div>
+
+        <div class="person-card" id="carelle-giselle">
+          <div class="person-photo">
+            <img src="https://fungianddisease.unimol.it/wp-content/uploads/2026/04/Carelle_Giselle-removebg-preview-300x261.png" alt="Carelle Giselle" loading="eager">
+          </div>
+          <div class="person-info">
+            <div class="person-role">PhD Student</div>
+            <h3>Carelle Giselle</h3>
+            <p>Carelle is a biochemist and PhD candidate in Agricultural Technology and Biotechnology, specialising in plant pathology and sustainable plant protection. Her research focuses on the biocontrol yeast Papiliotrema terrestris as an environmentally friendly alternative to synthetic fungicides. Using genomics, phylogenetics, RNA-seq, and bioinformatics, she investigates nitrogen metabolism, nitric oxide pathways, and plant–microbe interactions. She is motivated by translating research into practical biopesticide solutions. Outside the lab, she enjoys creating content, personal development, and sharing inspiring messages.</p>
+          </div>
+        </div>
+
+        <div class="person-card" id="erica-patriarca">
+          <div class="person-photo">
+            <img src="https://fungianddisease.unimol.it/wp-content/uploads/2026/03/ERIKA-removebg-preview-169x300.png" alt="Erica Patriarca" loading="eager">
+          </div>
+          <div class="person-info">
+            <div class="person-role">Post-graduate Fellowship</div>
+            <h3>Erica Patriarca</h3>
+            <p>Erica Patriarca was born in Isernia, Italy, in 2000. She obtained a Master of Food Sciences and Technologies at the University of Molise and a Master of Molecular and Applied Biology at the Polytechnic University of Marche. She won a research fellowship at the University of Molise, currently working on non-filamenting fungi and their pathogenicity. She is passionate about sports, travelling, and research — for her, every day is a good day to network!</p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="join-cta" style="margin-top:3rem">
+        <h2>Interested in joining?</h2>
+        <p>We offer projects for master students and welcome applications for PhD and postdoc positions.</p>
+        <div class="join-btns"><button class="btn btn-white" onclick="showPage('contact')">Contact us →</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ RESEARCH PAGE ══════════ -->
+<div id="page-research" class="page">
+  <div class="page-hero">
+    <img class="page-hero-bg"
+      src="https://images.unsplash.com/photo-1614935151651-0bea6508db6b?w=1600&q=85"
+      alt="Research background"
+      onerror="this.style.display='none'">
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-inner">
+      <div class="page-hero-label">Research</div>
+      <h1>Research Projects</h1>
+      <p>Our experimental approaches range from standard microbiology to cutting-edge molecular biology, genetics, and genomics on yeasts and fungi.</p>
+    </div>
+  </div>
+
+  <!-- THEME 01 — image left, text right -->
+  <div class="theme-section">
+    <div class="theme-inner">
+      <div class="theme-img">
+        <div class="theme-img-frame">
+          <img src="https://images.unsplash.com/photo-1530026186672-2cd00ffc50fe?w=900&q=85" alt="DNA sequencing gel electrophoresis genetics"
+            onerror="this.parentElement.style.background='#0d1a2e'">
+          <div class="overlay-01"></div>
+        </div>
+        <div class="theme-num">/ 01</div>
+      </div>
+      <div class="theme-body">
+        <div class="theme-eyebrow">
+          <div class="theme-icon-wrap">🧬</div>
+          <span class="theme-eyebrow-line">— Theme 01</span>
+        </div>
+        <h2>Genetics of Fungi</h2>
+        <p>We dissect fungal gene function through forward and reverse genetic screens, classical Mendelian crosses, and precision CRISPR-Cas9 editing — building the toolkits needed to ask sharper questions about fungal biology.</p>
+        <div class="theme-methods-label">Methods &amp; approaches</div>
+        <div class="theme-tags">
+          <span class="theme-tag">Forward genetics</span>
+          <span class="theme-tag">Reverse genetics</span>
+          <span class="theme-tag">Mutant screen</span>
+          <span class="theme-tag">CRISPR Cas9</span>
+          <span class="theme-tag">Mendelian crosses</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- THEME 02 — text left, image right -->
+  <div class="theme-section">
+    <div class="theme-inner reverse">
+      <div class="theme-img">
+        <div class="theme-img-frame">
+          <img src="https://images.unsplash.com/photo-1518152006812-edab29b069ac?w=900&q=85" alt="Bioinformatics data genomics research"
+            onerror="this.parentElement.style.background='#062a22'">
+          <div class="overlay-02"></div>
+        </div>
+        <div class="theme-num">/ 02</div>
+      </div>
+      <div class="theme-body">
+        <div class="theme-eyebrow">
+          <div class="theme-icon-wrap">🔬</div>
+          <span class="theme-eyebrow-line">— Theme 02</span>
+        </div>
+        <h2>Genomics &amp; Transcriptomics</h2>
+        <p>Sequencing whole fungal genomes and reading their transcriptional responses. We trace evolutionary trajectories through phylogenetic and phylogenomic comparison across pathogenic and beneficial yeasts.</p>
+        <div class="theme-methods-label">Methods &amp; approaches</div>
+        <div class="theme-tags">
+          <span class="theme-tag">Genome sequencing</span>
+          <span class="theme-tag">Phylogenomics</span>
+          <span class="theme-tag">Transcriptomics</span>
+          <span class="theme-tag">RNA-seq</span>
+          <span class="theme-tag">Evolution</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- THEME 03 — image left, text right -->
+  <div class="theme-section">
+    <div class="theme-inner">
+      <div class="theme-img">
+        <div class="theme-img-frame">
+          <img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?w=900&q=85" alt="Lab petri dishes host microbe study"
+            onerror="this.parentElement.style.background='#1a0a04'">
+          <div class="overlay-03"></div>
+        </div>
+        <div class="theme-num">/ 03</div>
+      </div>
+      <div class="theme-body">
+        <div class="theme-eyebrow">
+          <div class="theme-icon-wrap">🦠</div>
+          <span class="theme-eyebrow-line">— Theme 03</span>
+        </div>
+        <h2>Host–Microbe Interactions</h2>
+        <p>From the human skin microbiome to the plant rhizosphere — we study how beneficial yeasts and pathogenic fungi engage with their hosts, and how hosts respond. Our models include Malassezia, Cryptococcus, and Candida auris.</p>
+        <div class="theme-methods-label">Methods &amp; approaches</div>
+        <div class="theme-tags">
+          <span class="theme-tag">Malassezia</span>
+          <span class="theme-tag">Cryptococcus</span>
+          <span class="theme-tag">Candida auris</span>
+          <span class="theme-tag">Biocontrol yeasts</span>
+          <span class="theme-tag">Host response</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- THEME 04 — text left, image right -->
+  <div class="theme-section">
+    <div class="theme-inner reverse">
+      <div class="theme-img">
+        <div class="theme-img-frame">
+          <img src="https://images.unsplash.com/photo-1518152006812-edab29b069ac?w=900&q=85" alt="Biopesticide formulation laboratory research"
+            
+            onerror="this.parentElement.style.background='#0d1f08'">
+          <div class="overlay-04"></div>
+        </div>
+        <div class="theme-num">/ 04</div>
+      </div>
+      <div class="theme-body">
+        <div class="theme-eyebrow">
+          <div class="theme-icon-wrap">⚗️</div>
+          <span class="theme-eyebrow-line">— Theme 04</span>
+        </div>
+        <h2>Fungal Biotechnology</h2>
+        <p>Translating discovery into application: fungal identification, antagonistic bioassays, bioformulate development, and metabolomic profiling of the bioactive molecules fungi produce.</p>
+        <div class="theme-methods-label">Methods &amp; approaches</div>
+        <div class="theme-tags">
+          <span class="theme-tag">Fungal ID</span>
+          <span class="theme-tag">Bioformulates</span>
+          <span class="theme-tag">Metabolomics</span>
+          <span class="theme-tag">Bioassays</span>
+          <span class="theme-tag">Biopesticides</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gallery -->
+  <div class="section">
+    <div class="container">
+      <div class="section-label">Lab gallery</div>
+      <h2 class="section-title" style="margin-bottom:1.5rem">Microscopy &amp; lab images</h2>
+      <div class="gallery-tabs">
+        <button class="tab-btn active" onclick="filterGallery('all',this)">All</button>
+        <button class="tab-btn" onclick="filterGallery('microscopy',this)">Microscopy</button>
+        <button class="tab-btn" onclick="filterGallery('lab',this)">Lab</button>
+      </div>
+      <div class="gallery-grid" id="gallery">
+        <div class="gallery-cell" data-cat="lab" style="grid-column:span 3;height:300px;position:relative;overflow:hidden;background:#0f1e45;border-radius:12px">
+          <img src="https://fungianddisease.unimol.it/wp-content/uploads/2026/04/gruppo-1.png"
+            alt="Lab team photo"
+            style="width:100%;height:300px;object-fit:cover;object-position:center 22%;display:block;filter:contrast(1.1) brightness(0.85) saturate(1.15)"
+            onerror="this.style.display='none'">
+          <div style="position:absolute;inset:0;background:linear-gradient(to bottom,transparent 40%,rgba(12,28,64,0.7) 100%);pointer-events:none"></div>
+          <div style="position:absolute;bottom:1.25rem;left:1.5rem">
+            <div style="font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#f0c040;margin-bottom:4px">Mycology Lab · Unimol</div>
+            <div style="font-size:14px;font-weight:500;color:white">The research team, Campobasso</div>
+          </div>
+        </div>
+        <div class="gallery-cell" data-cat="microscopy" style="min-height:220px">
+          <img src="https://images.unsplash.com/photo-1576086213369-97a306d36557?w=600&q=80" alt="Yeast cells under fluorescence microscopy"
+            onerror="this.style.display='none'">
+          <div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(28,53,103,0.45),rgba(6,42,34,0.3));z-index:1"></div>
+          <div class="gallery-caption" style="z-index:2">
+            <div class="gallery-caption-label">Microscopy</div>
+            <div class="gallery-caption-title">Yeast cell imaging</div>
+            <div class="gallery-caption-sub">Fluorescence confocal microscopy</div>
+          </div>
+        </div>
+
+        <div class="gallery-cell" data-cat="microscopy" style="min-height:220px">
+          <img src="https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?w=600&q=80" alt="Fungal hyphae laboratory"
+            onerror="this.style.display='none'">
+          <div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(12,28,64,0.5),rgba(80,20,5,0.3));z-index:1"></div>
+          <div class="gallery-caption" style="z-index:2">
+            <div class="gallery-caption-label">Lab work</div>
+            <div class="gallery-caption-title">Molecular analysis</div>
+            <div class="gallery-caption-sub">RNA extraction &amp; gel electrophoresis</div>
+          </div>
+        </div>
+
+        <div class="gallery-cell" data-cat="lab" style="min-height:220px">
+          <img src="https://images.unsplash.com/photo-1614935151651-0bea6508db6b?w=600&q=80" alt="Lab benchtop CRISPR work"
+            onerror="this.style.display='none'">
+          <div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(28,53,103,0.5),rgba(200,148,14,0.2));z-index:1"></div>
+          <div class="gallery-caption" style="z-index:2">
+            <div class="gallery-caption-label">Genetics</div>
+            <div class="gallery-caption-title">CRISPR-Cas9 editing</div>
+            <div class="gallery-caption-sub">Gene function analysis in fungi</div>
+          </div>
+        </div>
+
+        <div class="gallery-cell" data-cat="lab" style="min-height:220px">
+          <img src="https://images.unsplash.com/photo-1576671081837-49000212a370?w=600&q=80" alt="Lab biocontrol formulation"
+            onerror="this.style.display='none'">
+          <div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(13,50,10,0.52),rgba(28,53,103,0.28));z-index:1"></div>
+          <div class="gallery-caption" style="z-index:2">
+            <div class="gallery-caption-label">Biotechnology</div>
+            <div class="gallery-caption-title">Biocontrol trials</div>
+            <div class="gallery-caption-sub">Plant pathogen suppression assays</div>
+          </div>
+        </div>
+
+        <div class="gallery-cell" data-cat="microscopy" style="min-height:220px">
+          <img src="https://images.unsplash.com/photo-1628595351029-c2bf17511435?w=600&q=80" alt="Fluorescence microscopy host-microbe"
+            onerror="this.style.display='none'">
+          <div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(80,20,5,0.48),rgba(12,28,64,0.32));z-index:1"></div>
+          <div class="gallery-caption" style="z-index:2">
+            <div class="gallery-caption-label">Host–Microbe</div>
+            <div class="gallery-caption-title">Infection imaging</div>
+            <div class="gallery-caption-sub">Malassezia–host cell interactions</div>
+          </div>
+        </div>
+
+        <div class="gallery-cell" data-cat="lab" style="min-height:220px">
+          <img src="https://images.unsplash.com/photo-1507413245164-6160d8298b31?w=600&q=80" alt="Scientific laboratory equipment"
+            onerror="this.style.display='none'">
+          <div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(12,28,64,0.52),rgba(200,148,14,0.22));z-index:1"></div>
+          <div class="gallery-caption" style="z-index:2">
+            <div class="gallery-caption-label">Facilities</div>
+            <div class="gallery-caption-title">Research equipment</div>
+            <div class="gallery-caption-sub">Genomics &amp; sequencing infrastructure</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cinematic join section -->
+  <div style="position:relative;overflow:hidden;min-height:460px;display:flex;align-items:center">
+    <img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=1400&q=80" alt="Fungal network background"
+      style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.45) saturate(1.3)"
+      onerror="this.parentElement.style.background='#0c1c40'">
+    <div style="position:absolute;inset:0;background:linear-gradient(to right,rgba(12,28,64,.85) 0%,rgba(12,28,64,.4) 55%,transparent 100%)"></div>
+    <div class="join-cinematic-inner" style="position:relative;z-index:2;max-width:1020px;margin:0 auto;padding:4rem 2rem;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center">
+      <div>
+        <div style="font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:#f0c040;margin-bottom:1rem">— Join the lab</div>
+        <div style="font-family:var(--serif);font-size:46px;font-weight:400;color:white;line-height:1.1;margin-bottom:1.25rem">Curious about<br><em style="font-style:italic;color:#f0c040">fungi?</em> So are we.</div>
+        <p style="font-size:15px;color:rgba(255,255,255,.72);line-height:1.7;max-width:380px">We offer master thesis projects, and welcome enquiries about PhD and postdoctoral positions. Reach out — every great discovery starts with a question.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div style="background:rgba(255,255,255,.95);border-radius:var(--radius-lg);padding:1.5rem 1.75rem">
+          <div style="font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--navy);margin-bottom:8px">Master students</div>
+          <div style="font-family:var(--serif);font-size:20px;color:var(--ink);margin-bottom:.75rem">Master thesis projects<br>available year-round.</div>
+          <button class="btn btn-outline" style="font-size:13px;padding:7px 16px" onclick="showPage('contact')">Get in touch →</button>
+        </div>
+        <div style="background:var(--navy-dark);border-radius:var(--radius-lg);padding:1.5rem 1.75rem">
+          <div style="font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:#f0c040;margin-bottom:8px">PhD &amp; Postdoc</div>
+          <div style="font-family:var(--serif);font-size:20px;color:white;margin-bottom:.75rem">Open enquiries for funded<br>research positions.</div>
+          <button class="btn btn-white" style="font-size:13px;padding:7px 16px" onclick="showPage('contact')">Contact us →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ PUBLICATIONS PAGE ══════════ -->
+<div id="page-publications" class="page">
+  <div class="page-hero">
+    <img class="page-hero-bg"
+      src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=1600&q=85"
+      alt="Publications background"
+      onerror="this.style.display='none'">
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-inner">
+      <div class="page-hero-label">Publications</div>
+      <h1>Publications</h1>
+      <p>Peer-reviewed articles, preprints, and book chapters from the Mycology Lab at the University of Molise.</p>
+    </div>
+  </div>
+  <div class="section">
+    <div class="container">
+      <div class="pub-list">
+        <div class="pub-item"><span class="pub-year">2026</span><div><h4>The skin commensal yeast Malassezia promotes tissue homeostasis via the aryl hydrocarbon receptor</h4><div class="pub-meta">bioRxiv preprint · April 8, 2026</div><a class="pub-link" href="https://www.biorxiv.org/content/10.1101/2025.03.26.645515v1" target="_blank">Read full article ↗</a></div></div>
+        <div class="pub-item"><span class="pub-year">2026</span><div><h4>Candida auris skin tropism and antifungal resistance are mediated by carbonic anhydrase Nce103</h4><div class="pub-meta">Nature Microbiology · April 8, 2026</div><a class="pub-link" href="https://doi.org/10.1038/s41564-025-02189-z" target="_blank">Read full article ↗</a></div></div>
+        <div class="pub-item"><span class="pub-year">2026</span><div><h4>Bee-friendly approach to strawberry grey mould biocontrol with the yeast Papiliotrema terrestris</h4><div class="pub-meta">BioControl · April 8, 2026</div><a class="pub-link" href="https://link.springer.com/article/10.1007/s10526-025-10347-9" target="_blank">Read full article ↗</a></div></div>
+        <div class="pub-item"><span class="pub-year">2024</span><div><h4>A pipeline to predict the biosafety profile of putative biocontrol yeasts: Papiliotrema terrestris strain PT22AV as a case study</h4><div class="pub-meta">BioControl · 2024</div><a class="pub-link" href="https://link.springer.com/article/10.1007/s10526-024-10297-8" target="_blank">Read full article ↗</a></div></div>
+        <div class="pub-item"><span class="pub-year">2024</span><div><h4>Malassezia responds to environmental pH signals through the conserved Rim/Pal pathway</h4><div class="pub-meta">mBio · 2024</div><a class="pub-link" href="https://journals.asm.org/doi/10.1128/mbio.02060-24" target="_blank">Read full article ↗</a></div></div>
+        <div class="pub-item"><span class="pub-year">2024</span><div><h4>Invasion of human epidermis by Malassezia furfur is strain dependent</h4><div class="pub-meta">Journal of Investigative Dermatology · 2024</div><a class="pub-link" href="https://www.jidonline.org/article/S0022-202X(24)02061-X/fulltext" target="_blank">Read full article ↗</a></div></div>
+        <div class="pub-item"><span class="pub-year">2024</span><div><h4>Morphological and Molecular Identification of Fusarium Oxysporum as the Main Cause of Wilt Disease of Tomatoes Grown in Greenhouses in Albania</h4><div class="pub-meta">Evergreen · 2024</div><a class="pub-link" href="https://www.tj.kyushu-u.ac.jp/evergreen/contents/EG2024-11_3_content/pdf/p1655-1665.pdf" target="_blank">Read full article ↗</a></div></div>
+        <div class="pub-item"><span class="pub-year">2024</span><div><h4>Revisiting the current and emerging concepts of postharvest fresh fruit and vegetable pathology for next-generation antifungal technologies</h4><div class="pub-meta">Comprehensive Reviews in Food Science and Food Safety · 2024</div><a class="pub-link" href="https://doi.org/10.1111/1541-4337.13397" target="_blank">Read full article ↗</a></div></div>
+        <div class="pub-item"><span class="pub-year">2024</span><div><h4>Transcriptomic investigation of the interaction between a biocontrol yeast, Papiliotrema terrestris PT22AV, and the postharvest pathogen Penicillium expansum on apple</h4><div class="pub-meta">Communications Biology · 2024</div><a class="pub-link" href="https://doi.org/10.1038/s42003-024-06031-w" target="_blank">Read full article ↗</a></div></div>
+        <div class="pub-item"><span class="pub-year">2023</span><div><h4>Frequent transitions in mating-type locus chromosomal organization in Malassezia and early steps in sexual reproduction</h4><div class="pub-meta">PNAS · 2023</div><a class="pub-link" href="https://www.pnas.org/doi/10.1073/pnas.2305094120" target="_blank">Read full article ↗</a></div></div>
+        <div class="pub-item"><span class="pub-year">2022</span><div><h4>Influence of Biocontrol and Integrated Strategies and Treatment Timing on Plum Brown Rot Incidence and Fungicide Residues in Fruits</h4><div class="pub-meta">Agriculture · 2022</div><a class="pub-link" href="https://www.mdpi.com/2077-0472/12/10/1656" target="_blank">Read full article ↗</a></div></div>
+        <div class="pub-item"><span class="pub-year">2021</span><div><h4>Malassezia: A Commensal, Pathogen, and Mutualist of Human and Animal Skin</h4><div class="pub-meta">Annual Review of Microbiology · 2021</div><a class="pub-link" href="https://www.annualreviews.org/content/journals/10.1146/annurev-micro-040820-010114" target="_blank">Read full article ↗</a></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ COLLABORATORS PAGE ══════════ -->
+<div id="page-collaborators" class="page">
+  <div class="page-hero">
+    <img class="page-hero-bg"
+      src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=1600&q=85"
+      alt="Collaborators background"
+      onerror="this.style.display='none'">
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-inner">
+      <div class="page-hero-label">Network</div>
+      <h1>Collaborators</h1>
+      <p>We work with leading research groups around the world, spanning immunology, mycology, genomics, and plant pathology.</p>
+    </div>
+  </div>
+  <div class="section">
+    <div class="container">
+      <div class="collab-grid">
+        <div class="collab-card"><div class="collab-name">Salomé LeibundGut Landmann</div><div class="collab-uni">University of Zurich – University of Exeter</div><span class="tag">Immunology</span><a class="collab-link" href="https://www.immunology-vsf.uzh.ch/de.html" target="_blank">Visit lab ↗</a></div>
+        <div class="collab-card"><div class="collab-name">Joseph Heitman &amp; Marco Coelho</div><div class="collab-uni">Duke University</div><span class="tag">Fungal genetics</span><a class="collab-link" href="https://mgm.duke.edu/heitman-lab" target="_blank">Visit lab ↗</a></div>
+        <div class="collab-card"><div class="collab-name">Pedro Moura Alves</div><div class="collab-uni">University of Porto</div><span class="tag">Host–microbe</span><a class="collab-link" href="https://www.i3s.up.pt/personal-info.php?id=3706&idg=202" target="_blank">View profile ↗</a></div>
+        <div class="collab-card"><div class="collab-name">Carla Gonçalves</div><div class="collab-uni">University of Lisbon</div><span class="tag blue">Genomics</span><a class="collab-link" href="https://ucibio.pt/people/carla-goncalves" target="_blank">View profile ↗</a></div>
+        <div class="collab-card"><div class="collab-name">Francesco Vinale</div><div class="collab-uni">University of Napoli</div><span class="tag amber">Metabolomics</span><a class="collab-link" href="https://www.docenti.unina.it/teacher/4652414e434553434f56494e414c45564e4c464e4337305430314638333944/profile/references" target="_blank">View profile ↗</a></div>
+        <div class="collab-card"><div class="collab-name">Mélanie Morel-Rouhier</div><div class="collab-uni">University of Lorraine</div><span class="tag">Forest mycology</span><a class="collab-link" href="https://mycor.iam.inrae.fr/IAM/?page_id=108" target="_blank">Visit lab ↗</a></div>
+        <div class="collab-card"><div class="collab-name">Luis González-Candelas &amp; Ana-Rosa Ballester</div><div class="collab-uni">IATA – CSIC, Spain</div><span class="tag">Postharvest pathology</span><a class="collab-link" href="https://postpath.iata.csic.es" target="_blank">Visit lab ↗</a></div>
+      </div>
+      <div class="join-cta" style="margin-top:3rem">
+        <h2>Work with us</h2>
+        <p>We are open to new collaborations in fungal biology, genomics, plant pathology, and related fields.</p>
+        <div class="join-btns"><button class="btn btn-white" onclick="showPage('contact')">Get in touch →</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ FUNDING PAGE ══════════ -->
+<div id="page-funding" class="page">
+  <div class="page-hero">
+    <img class="page-hero-bg"
+      src="https://images.unsplash.com/photo-1559526324-593bc073d938?w=1600&q=85"
+      alt="Funding background"
+      onerror="this.style.display='none'">
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-inner">
+      <div class="page-hero-label">Grants &amp; support</div>
+      <h1>Funding</h1>
+      <p>Our research is supported by competitive national and international grants from leading funding bodies.</p>
+    </div>
+  </div>
+  <div class="section">
+    <div class="container">
+      <div class="funding-grid">
+        <div class="funding-card">
+          <div class="funding-badge">🦁</div>
+          <div>
+            <div style="margin-bottom:10px"><span class="tag">LF-OC-22-001060</span><span class="tag amber" style="margin-left:6px">Co/PI — Giuseppe Ianiri</span></div>
+            <h3>The aryl hydrocarbon receptor integrates signals from the commensal yeast Malassezia to attenuate inflammation in the atopic skin</h3>
+            <p>This project investigates how the skin commensal yeast Malassezia interacts with the aryl hydrocarbon receptor signalling pathway to modulate inflammatory responses in atopic dermatitis, bridging fundamental mycology with clinical dermatology. The work is expected to reveal novel immunological mechanisms exploitable for therapeutic strategies.</p>
+            <div class="funding-meta">
+              <span class="tag">LEO Foundation</span>
+              <span class="tag amber">Total: 537,789 EUR · To GI: 205,100 EUR</span>
+              <span class="tag">01 Jan 2023 – 31 Dec 2025</span>
+            </div>
+            <div style="margin-top:14px"><a class="btn btn-outline" style="font-size:12px;padding:6px 14px" href="https://leo-foundation.org/en/" target="_blank">LEO Foundation website ↗</a></div>
+          </div>
+        </div>
+        <div class="funding-card">
+          <div class="funding-badge">🇮🇹</div>
+          <div>
+            <div style="margin-bottom:10px"><span class="tag">PRIN P2022TPZW3</span><span class="tag blue" style="margin-left:6px">PI — Giuseppe Ianiri</span></div>
+            <h3>Molecular analysis of the mechanisms of action of the biocontrol agent Papiliotrema terrestris for its use in sustainable agriculture</h3>
+            <p>This project aims to elucidate the molecular mechanisms by which the biocontrol yeast Papiliotrema terrestris suppresses fungal plant pathogens, providing a scientific basis for its development as a biopesticide in sustainable agricultural systems and contributing to reduced reliance on synthetic fungicides.</p>
+            <div class="funding-meta">
+              <span class="tag">MUR – Ministry of University &amp; Research</span>
+              <span class="tag blue">Total: 224,761 EUR · To GI: 135,047 EUR</span>
+              <span class="tag">01 Nov 2023 – 31 Oct 2025</span>
+            </div>
+            <div style="margin-top:14px"><a class="btn btn-outline" style="font-size:12px;padding:6px 14px" href="https://prin.mur.gov.it/Iniziative/Detail?key=xntlwCEQJ%2BTLxeoukrh%2FdQ%3D%3D" target="_blank">PRIN database ↗</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ CONTACT PAGE ══════════ -->
+<div id="page-contact" class="page">
+  <div class="page-hero">
+    <img class="page-hero-bg"
+      src="https://images.unsplash.com/photo-1559757175-0eb30cd8c063?w=1600&q=85"
+      alt="Contact background"
+      onerror="this.style.display='none'">
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-inner">
+      <div class="page-hero-label">Get in touch</div>
+      <h1>Contact us</h1>
+      <p>Interested in joining the lab, collaborating, or learning more about our research? We'd love to hear from you.</p>
+    </div>
+  </div>
+  <div class="section">
+    <div class="container">
+      <div class="contact-grid">
+        <div>
+          <h3 style="font-family:var(--serif);font-size:22px;font-weight:400;margin-bottom:1.5rem">Join our research team</h3>
+          <div class="contact-form" id="contactForm">
+            <div class="form-row">
+              <div><label>First name</label><input type="text" placeholder="e.g. Maria"></div>
+              <div><label>Last name</label><input type="text" placeholder="e.g. Rossi"></div>
+            </div>
+            <div><label>Email address</label><input type="email" placeholder="your@email.com"></div>
+            <div>
+              <label>I am interested in</label>
+              <select>
+                <option value="">Select a position...</option>
+                <option>Master thesis project</option>
+                <option>PhD position</option>
+                <option>Postdoctoral fellowship</option>
+                <option>Research collaboration</option>
+                <option>Other enquiry</option>
+              </select>
+            </div>
+            <div><label>Message</label><textarea placeholder="Tell us about your background, interests, and what you hope to work on..."></textarea></div>
+            <div><label>Upload CV or documents (optional)</label><input type="text" placeholder="Paste a link to your CV or portfolio"></div>
+            <button class="btn btn-green" style="align-self:flex-start" onclick="submitForm()">Send message →</button>
+          </div>
+          <div id="formSuccess" style="display:none;background:var(--navy-pale);border:1px solid #b8c8e8;border-radius:var(--radius-lg);padding:2rem;text-align:center">
+            <div style="font-size:36px;margin-bottom:10px">✓</div>
+            <h4 style="color:var(--green-dark);margin-bottom:8px;font-size:16px">Message sent!</h4>
+            <p style="font-size:13px;color:var(--ink-muted)">We'll get back to you as soon as possible. Thank you for your interest in the lab.</p>
+          </div>
+        </div>
+        <div>
+          <div class="contact-info-card">
+            <h3>Find us</h3>
+            <div class="contact-row"><div class="contact-icon">📍</div><div class="contact-row-text"><strong>Address</strong><span>Via Francesco De Sanctis<br>86100 Campobasso, Italy</span></div></div>
+            <div class="contact-row"><div class="contact-icon">📞</div><div class="contact-row-text"><strong>Phone</strong><span>+39 0874 4041</span></div></div>
+            <div class="contact-row"><div class="contact-icon">✉️</div><div class="contact-row-text"><strong>Email</strong><span>esempio@unimol.it</span></div></div>
+            <div class="contact-row"><div class="contact-icon">🏛️</div><div class="contact-row-text"><strong>Department</strong><span>Agricultural, Environmental and Food Sciences<br>University of Molise</span></div></div>
+          </div>
+          <div style="margin-top:1.25rem;background:var(--white);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.5rem">
+            <div style="text-align:center;padding:1rem;background:var(--green-pale);border-radius:8px;margin-bottom:1rem">
+              <img src="https://fungianddisease.unimol.it/wp-content/uploads/2026/03/logo_unimol-removebg-preview.png"
+                alt="University of Molise"
+                style="height:50px;object-fit:contain;display:block;margin:0 auto"
+                onerror="this.style.display='none'">
+            </div>
+            <h4 style="font-size:14px;font-weight:600;margin-bottom:.75rem">Open positions</h4>
+            <p style="font-size:13px;color:var(--ink-muted);line-height:1.65">We offer projects for <strong style="color:var(--ink)">master students</strong> (thesis). Contact us for <strong style="color:var(--ink)">PhD</strong> and <strong style="color:var(--ink)">postdoc</strong> positions — we welcome talented and motivated researchers from all backgrounds.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">
+        <img src="https://fungianddisease.unimol.it/wp-content/uploads/2026/03/logo_unimol-removebg-preview.png"
+          alt="Unimol crest" class="footer-crest"
+          onerror="this.style.display='none'">
+        <div class="footer-wordmark-wrap">
+          <strong>Unimol — Dipartimento Agricoltura, Ambiente e Alimenti</strong>
+          <span>Laboratory of Plant Pathology and Molecular Mycology</span>
+        </div>
+      </div>
+      <p class="footer-desc">University of Molise — Department of Agricultural, Environmental and Food Sciences, Campobasso, Italy.</p>
+    </div>
+    <div>
+      <h5>Navigation</h5>
+      <ul>
+        <li><a onclick="showPage('home')">Home</a></li>
+        <li><a onclick="showPage('people')">People</a></li>
+        <li><a onclick="showPage('research')">Research</a></li>
+        <li><a onclick="showPage('publications')">Publications</a></li>
+        <li><a onclick="showPage('collaborators')">Collaborators</a></li>
+        <li><a onclick="showPage('funding')">Funding</a></li>
+        <li><a onclick="showPage('contact')">Contact us</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>Contact</h5>
+      <div class="footer-contact">
+        Via Francesco De Sanctis<br>
+        86100 Campobasso, Italy<br>
+        +39 0874 4041<br>
+        esempio@unimol.it
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Università degli Studi del Molise — Tutti i diritti riservati</span>
+    <span>fungianddisease.unimol.it</span>
+  </div>
+</footer>
+
+<script>
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-links a').forEach(a=>a.classList.remove('active'));
+  const pg=document.getElementById('page-'+id);
+  if(pg){pg.classList.add('active');window.scrollTo(0,0)}
+  const nav=document.getElementById('nav-'+id);
+  if(nav)nav.classList.add('active');
+}
+
+function filterGallery(cat,btn){
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('#gallery>div').forEach(el=>{
+    el.style.display=(cat==='all'||el.dataset.cat===cat)?'flex':'none';
+  });
+}
+
+/* Smart portrait focal point — push face into frame */
+function fixPortrait(img){
+  if(!img.naturalWidth) return;
+  const w=img.naturalWidth, h=img.naturalHeight;
+  const ratio=h/w;
+  /* very tall portrait (PNG cut-out) → show top 15% of image = head */
+  if(ratio>1.4) img.style.objectPosition='center 10%';
+  else if(ratio>1.0) img.style.objectPosition='center 15%';
+  else img.style.objectPosition='center 25%';
+}
+document.querySelectorAll('.person-photo img,.team-mini-avatar img').forEach(img=>{
+  if(img.complete&&img.naturalWidth) fixPortrait(img);
+  else img.addEventListener('load',()=>fixPortrait(img));
+});
+
+function submitForm(){
+  document.getElementById('contactForm').style.display='none';
+  document.getElementById('formSuccess').style.display='block';
+}
+</script>
+</body>
+</html>
